@@ -14,10 +14,14 @@ struct HeatmapView: UIViewRepresentable {
     func makeUIView(context: Context) -> MTKView {
         let mtkView = MTKView()
         mtkView.device = MTLCreateSystemDefaultDevice()
-        mtkView.clearColor = MTLClearColor(red: 0.98, green: 0.98, blue: 0.98, alpha: 1.0)
+        mtkView.clearColor = MTLClearColor(red: 0.0, green: 0.0, blue: 0.0, alpha: 0.0)
         mtkView.depthStencilPixelFormat = .depth32Float
         mtkView.colorPixelFormat = .bgra8Unorm
         mtkView.sampleCount = 4 // 启用4x多重采样抗锯齿
+        
+        // 设置透明背景相关属性
+        mtkView.isOpaque = false
+        mtkView.backgroundColor = UIColor.clear
         
         // 启用深度测试
         mtkView.clearDepth = 1.0

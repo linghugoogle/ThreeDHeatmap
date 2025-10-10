@@ -279,7 +279,6 @@ class MetalRenderer: NSObject, MTKViewDelegate {
                 // 应用中心偏移，使模型几何中心位于原点
                 let x = centerOffsetX + Float(week) * spacing
                 let z = centerOffsetZ + Float(day) * spacing
-                let y = centerOffsetY
                 
                 // 根据强度计算颜色 - 更精细的渐变
                 let color = colorForIntensity(intensity)
@@ -378,7 +377,6 @@ class MetalRenderer: NSObject, MTKViewDelegate {
     
     private func updateMatrices(size: CGSize) {
         // 计算模型的几何中心
-        let spacing: Float = 0.08
         let modelCenterX: Float = 0  // 已经通过 startX 居中
         let modelCenterY: Float = 0.125  // 大约是平均高度的一半
         let modelCenterZ: Float = 0  // 已经通过 startZ 居中
@@ -450,15 +448,15 @@ class MetalRenderer: NSObject, MTKViewDelegate {
         // 清除背景为透明
         context.clear(CGRect(x: 0, y: 0, width: textureWidth, height: textureHeight))
         
-        // 设置文字绘制参数
-        context.setFillColor(UIColor.white.cgColor)
+        // 设置文字绘制参数 - 改为深色
+        context.setFillColor(UIColor.black.cgColor)
         context.textMatrix = CGAffineTransform.identity
         
-        // 创建字体和属性
+        // 创建字体和属性 - 改为深色
         let font = CTFontCreateWithName("Helvetica" as CFString, 20, nil)
         let attributes: [NSAttributedString.Key: Any] = [
             .font: font,
-            .foregroundColor: UIColor.white
+            .foregroundColor: UIColor.black
         ]
         
         // 绘制每个月份
@@ -478,7 +476,7 @@ class MetalRenderer: NSObject, MTKViewDelegate {
         }
         
         // 创建CGImage
-        guard let cgImage = context.makeImage() else {
+        guard context.makeImage() != nil else {
             print("Failed to create CGImage from context")
             return
         }
